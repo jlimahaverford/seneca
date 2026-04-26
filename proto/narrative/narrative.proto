@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package narrative;
+
+// Importing from the relative path based on your directory structure
+import "universe/universe.proto";
+import "google/protobuf/timestamp.proto";
+
+// --- SERIES LAYER ---
+// This is your starting point. It exists independently of the movies.
+message SeriesCard {
+  string id = 1; // UUID
+  string title = 2;
+  string logline = 3;
+  string tone_and_style = 4;
+  repeated string core_themes = 5;
+  
+  // Reference to the specific WorldBible in the universe package
+  // Useful if you have multiple Bibles (e.g., Multiverse scenarios)
+  string world_bible_id = 6; 
+}
+
+// --- MOVIE LAYER ---
+message MovieCard {
+  string id = 1; // UUID
+  string series_id = 2; // Pointer to the SeriesCard parent
+  
+  string title = 3;
+  uint32 installment_number = 4; 
+  string premise = 5;
+  
+  // High-level structural beats for the film's "spine"
+  repeated StoryBeat outline = 6;
+}
+
+// --- SCENE LAYER ---
+message SceneCard {
+  string id = 1; // UUID
+  string movie_id = 2; // Pointer to the MovieCard parent
+  uint32 sequence_number = 3; 
+  
+  // Foreign keys to the universe package
+  string location_id = 4; // universe.Location.id
+  repeated string character_ids = 5; // universe.Character.id
+  
+  string slugline = 6; 
+  TimeOfDay time_of_day = 7;
+  SettingType setting = 8;
+  
+  string narrative_purpose = 9; 
+  string emotional_target = 10; 
+}
+
+// --- SCRIPT LAYER ---
+// This message is created only when drafting begins.
+message SceneScript {
+  string scene_card_id = 1; // Pointer to the SceneCard
+  repeated ScriptElement elements = 2;
+}
+
+message ScriptElement {
+  oneof content {
+    string action_line = 1;
+    DialogueBlock dialogue = 2;
+    string transition = 3;
+    string parenthetical = 4;
+  }
+}
+
+message DialogueBlock {
+  // Directly links the spoken line to the Character entity in the universe package
+  string character_id = 1; 
+  string text = 2;
+  string delivery_instruction = 3; 
+}
+
+// --- ENUMS & HELPER MESSAGES ---
+
+message StoryBeat {
+  string beat_type = 1; // e.g., "The Inciting Incident"
+  string description = 2;
+  float target_minute_mark = 3; 
+}
+
+enum TimeOfDay {
+  TIME_OF_DAY_UNKNOWN = 0;
+  MORNING = 1;
+  DAY = 2;
+  DUSK = 3;
+  NIGHT = 4;
+}
+
+enum SettingType {
+  SETTING_TYPE_UNKNOWN = 0;
+  INT = 1;
+  EXT = 2;
+  INT_EXT = 3;
+}

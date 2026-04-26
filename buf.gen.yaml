@@ -1,0 +1,5 @@
+version: v1
+plugins:
+  # Instead of local 'plugin: python', we use the official remote plugin
+  - plugin: buf.build/protocolbuffers/python:v27.2
+    out: src/seneca/generated
