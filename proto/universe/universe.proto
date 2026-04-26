@@ -26,14 +26,14 @@ message Character {
   Location place_of_death = 7;
   string gender = 8;
   // Brief description of individual's personality, including who they are and where this comes from.  At most 200 words.
-  string personality_description = 7;
+  string personality_description = 9;
   // Brief description of the role the character plays in the history of the universe, including titles and achievements. At most 200 words.
-  string historical_description = 8;
+  string historical_description = 10;
   // A deep issue that the character struggles with, along with how they handle it.  At most 200 words.
-  string internal_conflict = 9;
-  repeated Faction factions = 10;
+  string internal_conflict = 11;
+  repeated Faction factions = 12;
   // Relational Graphing using directional edges
-  repeated CharacterRelationship relationships = 10;
+  repeated CharacterRelationship relationships = 13;
 }
 
 message CharacterRelationship {
@@ -45,7 +45,7 @@ message CharacterRelationship {
 enum CharacterRelationshipType {
   CHARACTER_RELATIONSHIP_TYPE_UNKNOWN = 0; // proto3 zero-value default
   // Less than 5% of character relationships should have type "OTHER".
-  OTHER = 1;
+  CHARACTER_RELATIONSHIP_TYPE_OTHER = 1;
   PARENT = 2;
   CHILD = 3;
   ALLY = 4;
@@ -69,8 +69,8 @@ message Location {
 enum LocationType {
   LOCATION_TYPE_UNKNOWN = 0; // proto3 zero-value default
   // Less than 5% of locations should have type "OTHER".
-  OTHER = 1;
-  NATION = 2;
+  LOCATION_TYPE_OTHER = 1;
+  COUNTRY = 2;
   STATE = 3;
   CITY = 4;
   OCEAN = 5;
@@ -96,7 +96,7 @@ message Event {
 enum EventType {
   EVENT_TYPE_UNKNOWN = 0; // proto3 zero-value default
   // Less than 5% of events should have type "OTHER".
-  OTHER = 1;
+  EVENT_TYPE_OTHER = 1;
   POLITICAL = 2;
   MILITARY = 3;
   LEGAL = 4;
@@ -115,7 +115,7 @@ message Faction {
 enum FactionType {
   FACTION_TYPE_UNKNOWN = 0; // proto3 zero-value default
   // Less than 5% of factions should have type "OTHER".
-  OTHER = 1;
+  FACTION_TYPE_OTHER = 1;
   NATION = 2;
   POLITICAL_PARTY = 3;
   MILITARY_ORGANIZATION = 4;
