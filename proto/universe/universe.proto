@@ -1,0 +1,128 @@
+syntax = "proto3";
+
+package universe;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+
+message WorldBible {
+  // Lexicographical list of characters.
+  repeated Character characters = 1;
+  // Lexicographical list of locations.
+  repeated Location locations = 2;
+  // Chronological list of events.
+  repeated Event historical_timeline = 3;
+}
+
+message Character {
+  // UUID
+  string id = 1;
+  string full_name = 2;
+  repeated string aliases = 3;
+  // Demographics and psychometrics
+  google.protobuf.Timestamp date_of_birth = 4;
+  Location place_of_birth = 5;
+  google.protobuf.Timestamp date_of_death = 6;
+  Location place_of_death = 7;
+  string gender = 8;
+  // Brief description of individual's personality, including who they are and where this comes from.  At most 200 words.
+  string personality_description = 7;
+  // Brief description of the role the character plays in the history of the universe, including titles and achievements. At most 200 words.
+  string historical_description = 8;
+  // A deep issue that the character struggles with, along with how they handle it.  At most 200 words.
+  string internal_conflict = 9;
+  repeated Faction factions = 10;
+  // Relational Graphing using directional edges
+  repeated CharacterRelationship relationships = 10;
+}
+
+message CharacterRelationship {
+  string target_character_id = 1; // Foreign key to another Character
+  CharacterRelationshipType type = 2;
+  string description = 3; // Contextual subtext or dynamic status
+}
+
+enum CharacterRelationshipType {
+  CHARACTER_RELATIONSHIP_TYPE_UNKNOWN = 0; // proto3 zero-value default
+  // Less than 5% of character relationships should have type "OTHER".
+  OTHER = 1;
+  PARENT = 2;
+  CHILD = 3;
+  ALLY = 4;
+  ENEMY = 5;
+  ROMANTIC = 6;
+  SPOUSE = 7;
+  MENTOR = 8;
+  MENTEE = 9;
+}
+
+message Location {
+  string id = 1; // UUID
+  LocationType type = 2;
+  string name = 3;
+  string parent_location_id = 4; // Supports macro-to-micro geographic nesting
+  string climate = 5;
+  string cultural_norms = 6;
+  string description = 7;
+}
+
+enum LocationType {
+  LOCATION_TYPE_UNKNOWN = 0; // proto3 zero-value default
+  // Less than 5% of locations should have type "OTHER".
+  OTHER = 1;
+  NATION = 2;
+  STATE = 3;
+  CITY = 4;
+  OCEAN = 5;
+  RIVER = 6;
+  BUILDING = 7;
+}
+
+// Event-centric ontology (CIDOC-CRM inspired) mapping actors to places over time
+// This prevents direct edge conflicts by making the Event the connective node.
+message Event {
+  string id = 1;
+  string event_name = 2;
+  EventType type = 3;
+  string description = 4;
+  google.protobuf.Timestamp start_time = 5;
+  google.protobuf.Timestamp end_time = 6;
+  // Foreign key to Location.
+  string location_id = 7;
+  // Foreign keys to Characters.
+  repeated string participating_character_ids = 8;
+}
+
+enum EventType {
+  EVENT_TYPE_UNKNOWN = 0; // proto3 zero-value default
+  // Less than 5% of events should have type "OTHER".
+  OTHER = 1;
+  POLITICAL = 2;
+  MILITARY = 3;
+  LEGAL = 4;
+  BUSINESS = 5;
+  PERSONAL = 6;
+}
+
+message Faction {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  // Foreign keys to Factions.
+  string parent_faction_id = 4;
+}
+
+enum FactionType {
+  FACTION_TYPE_UNKNOWN = 0; // proto3 zero-value default
+  // Less than 5% of factions should have type "OTHER".
+  OTHER = 1;
+  NATION = 2;
+  POLITICAL_PARTY = 3;
+  MILITARY_ORGANIZATION = 4;
+  IDEOLIGICAL_GROUP = 5;
+  RELIGIOUS_GROUP = 6;
+  FAMILY = 7;
+  ROYAL_COURT = 8;
+}
+
+
